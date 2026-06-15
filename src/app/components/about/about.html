@@ -1,0 +1,40 @@
+<section id="about" class="section">
+  <div class="container about-grid">
+    <div class="about-text" reveal>
+      <span class="eyebrow">About me</span>
+      <h2 class="section-title">A little bit <span class="grad-text">about me</span></h2>
+
+      @for (para of profile.about; track $index) {
+        <p class="about-para">{{ para }}</p>
+      }
+
+      <div class="quick-facts">
+        <div class="fact">
+          <span class="fact-label">Location</span>
+          <span class="fact-value">{{ profile.location }}</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Email</span>
+          <a class="fact-value link-accent" [href]="'mailto:' + profile.email">
+            {{ profile.email }}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="about-card glass" reveal [revealDelay]="150">
+      <div class="card-icon">🎓</div>
+      <h3 class="card-heading">Education</h3>
+      <p class="degree">{{ profile.education.degree }}</p>
+      <p class="college">{{ profile.education.college }}</p>
+      <span class="chip">{{ profile.education.period }}</span>
+
+      <div class="divider"></div>
+
+      <h3 class="card-heading">Currently</h3>
+      <p class="degree">Software Engineering Intern</p>
+      <p class="college">Cognizant — Java Full Stack &amp; Angular</p>
+      <span class="chip">Feb 2026 – Jun 2026</span>
+    </aside>
+  </div>
+</section>

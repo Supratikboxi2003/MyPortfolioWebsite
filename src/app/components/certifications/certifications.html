@@ -1,0 +1,26 @@
+<section id="certifications" class="section">
+  <div class="container">
+    <div reveal>
+      <span class="eyebrow">Learning</span>
+      <h2 class="section-title">Certifications &amp; <span class="grad-text">courses</span></h2>
+      <p class="section-subtitle">
+        Credentials I've earned to deepen my skills.
+      </p>
+    </div>
+
+    <div class="cert-grid">
+      @for (cert of certifications; track cert.name; let i = $index) {
+        <div class="cert-card glass" reveal [revealDelay]="i * 100">
+          <span class="cert-icon">{{ cert.icon }}</span>
+          <div class="cert-body">
+            <h3 class="cert-name">{{ cert.name }}</h3>
+            @if (cert.issuer) {
+              <p class="cert-issuer">{{ cert.issuer }}</p>
+            }
+          </div>
+          <span class="cert-badge">Certified</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

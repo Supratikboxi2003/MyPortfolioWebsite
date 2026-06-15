@@ -1,0 +1,84 @@
+.timeline {
+  position: relative;
+  padding-left: 36px;
+}
+/* The vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(var(--accent), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+}
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -36px;
+  top: 26px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--grad);
+  box-shadow: 0 0 0 5px rgba(46, 230, 166, 0.12), var(--shadow-glow);
+}
+
+.timeline-card {
+  padding: 28px 30px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.timeline-card:hover {
+  border-color: var(--glass-border-strong);
+  transform: translateX(4px);
+}
+
+.exp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.exp-role {
+  font-size: 1.2rem;
+}
+.exp-company {
+  color: var(--accent-3);
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.exp-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.exp-points li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--text-2);
+}
+.exp-points li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.exp-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

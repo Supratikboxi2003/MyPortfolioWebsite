@@ -1,0 +1,97 @@
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  padding: 30px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Glow that follows the top edge on hover */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.project-card:hover,
+.project-card:focus-visible {
+  transform: translateY(-8px);
+  border-color: var(--glass-border-strong);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  outline: none;
+}
+.project-card:hover::before,
+.project-card:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.project-emoji {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 4px 12px var(--accent-glow));
+}
+.project-cat {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  text-align: right;
+}
+
+.project-name {
+  font-size: 1.55rem;
+  margin-bottom: 10px;
+}
+.project-tagline {
+  color: var(--text-2);
+  font-size: 0.97rem;
+  margin-bottom: 22px;
+  flex: 1;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.chip-more {
+  background: transparent;
+  color: var(--text-3);
+}
+
+.view-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--accent);
+}
+.view-more svg {
+  transition: transform 0.3s ease;
+}
+.project-card:hover .view-more svg {
+  transform: translateX(5px);
+}

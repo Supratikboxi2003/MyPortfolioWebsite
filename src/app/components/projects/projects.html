@@ -1,0 +1,53 @@
+<section id="projects" class="section">
+  <div class="container">
+    <div reveal>
+      <span class="eyebrow">My work</span>
+      <h2 class="section-title">Featured <span class="grad-text">projects</span></h2>
+      <p class="section-subtitle">
+        Click any project to see a full overview, key features and the tech stack behind it.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+      @for (project of projects; track project.id; let i = $index) {
+        <article
+          class="project-card glass"
+          reveal
+          [revealDelay]="i * 110"
+          (click)="open(project)"
+          tabindex="0"
+          (keydown.enter)="open(project)"
+        >
+          <div class="card-top">
+            <span class="project-emoji">{{ project.accentEmoji }}</span>
+            <span class="project-cat">{{ project.category }}</span>
+          </div>
+
+          <h3 class="project-name">{{ project.name }}</h3>
+          <p class="project-tagline">{{ project.tagline }}</p>
+
+          <div class="project-tags">
+            @for (tech of project.techStack.slice(0, 4); track tech) {
+              <span class="chip">{{ tech }}</span>
+            }
+            @if (project.techStack.length > 4) {
+              <span class="chip chip-more">+{{ project.techStack.length - 4 }}</span>
+            }
+          </div>
+
+          <span class="view-more">
+            View details
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+@if (selected(); as project) {
+  <app-project-modal [project]="project" (closed)="close()" />
+}

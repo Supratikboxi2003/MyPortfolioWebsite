@@ -1,0 +1,24 @@
+<section id="skills" class="section">
+  <div class="container">
+    <div reveal>
+      <span class="eyebrow">Tech stack</span>
+      <h2 class="section-title">Skills &amp; <span class="grad-text">technologies</span></h2>
+      <p class="section-subtitle">
+        The tools and technologies I work with across the full stack.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      @for (group of groups; track group.title; let i = $index) {
+        <div class="skill-card glass" reveal [revealDelay]="i * 90">
+          <h3 class="skill-title">{{ group.title }}</h3>
+          <div class="skill-tags">
+            @for (skill of group.skills; track skill) {
+              <span class="chip">{{ skill }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

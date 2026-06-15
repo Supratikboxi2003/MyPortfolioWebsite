@@ -1,0 +1,89 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.about-para {
+  color: var(--text-2);
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+.quick-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  margin-top: 28px;
+}
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fact-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-3);
+}
+.fact-value {
+  font-weight: 500;
+  color: var(--text-1);
+}
+.link-accent {
+  color: var(--accent-3);
+  transition: color 0.2s ease;
+}
+.link-accent:hover {
+  color: var(--accent);
+}
+
+/* ---- Education card ---- */
+.about-card {
+  padding: 34px;
+  position: relative;
+  overflow: hidden;
+}
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+}
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 14px;
+}
+.card-heading {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.degree {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.college {
+  color: var(--text-2);
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+.divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 26px 0;
+}
+
+@media (max-width: 820px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}

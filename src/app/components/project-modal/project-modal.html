@@ -1,0 +1,61 @@
+<div class="overlay" (click)="close()">
+  <div class="modal glass" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="close()" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <!-- Header -->
+    <div class="modal-header">
+      <span class="modal-emoji">{{ project().accentEmoji }}</span>
+      <div>
+        <span class="modal-cat">{{ project().category }}</span>
+        <h2 class="modal-title">{{ project().name }}</h2>
+        <p class="modal-tagline">{{ project().tagline }}</p>
+      </div>
+    </div>
+
+    <div class="modal-meta">
+      <span class="chip">{{ project().period }}</span>
+      @if (project().role) {
+        <span class="chip">{{ project().role }}</span>
+      }
+    </div>
+
+    <!-- Overview -->
+    <div class="modal-section">
+      <h3 class="modal-heading">Overview</h3>
+      @for (para of project().overview; track $index) {
+        <p class="modal-para">{{ para }}</p>
+      }
+    </div>
+
+    <!-- Highlights -->
+    <div class="modal-section">
+      <h3 class="modal-heading">Key features</h3>
+      <ul class="highlights">
+        @for (item of project().highlights; track item) {
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>{{ item }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Tech stack -->
+    <div class="modal-section">
+      <h3 class="modal-heading">Tech stack</h3>
+      <div class="tech-stack">
+        @for (tech of project().techStack; track tech) {
+          <span class="chip">{{ tech }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</div>
